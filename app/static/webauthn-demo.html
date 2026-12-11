@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Passkey Test — VPN Management System</title>
+  <style>
+    :root{color-scheme:light dark;font:16px system-ui,sans-serif}body{max-width:720px;margin:3rem auto;padding:0 1rem;line-height:1.5}main{border:1px solid #8886;border-radius:14px;padding:1.25rem}label{display:block;margin:.8rem 0 .25rem}input{box-sizing:border-box;width:100%;padding:.7rem;border:1px solid #888;border-radius:8px}button{padding:.7rem 1rem;border:0;border-radius:8px;margin:.7rem .4rem .2rem 0;cursor:pointer}button:disabled{opacity:.5;cursor:wait}#status{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem;background:#8882;border-radius:8px;min-height:3rem}.note{font-size:.9rem;opacity:.8}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Uji WebAuthn / Passkey</h1>
+  <p class="note">Halaman pengujian browser. Gunakan hanya pada lingkungan development/staging melalui HTTPS atau localhost. Access token hanya disimpan di memori halaman dan hilang saat halaman ditutup.</p>
+  <label for="email">Email administrator</label><input id="email" type="email" autocomplete="username" required>
+  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+  <label for="label">Nama passkey</label><input id="label" value="Browser passkey" maxlength="80">
+  <div>
+    <button id="login">Login dengan passkey</button>
+    <button id="register" disabled>Daftarkan passkey</button>
+    <button id="stepup" disabled>Uji step-up</button>
+    <button id="list" disabled>Lihat passkey</button>
+    <button id="logout" disabled>Hapus token dari halaman</button>
+  </div>
+  <h2>Status</h2><div id="status" role="status" aria-live="polite">Belum terhubung.</div>
+</main>
+<script type="module" src="/static/webauthn-demo.js"></script>
+</body>
+</html>
